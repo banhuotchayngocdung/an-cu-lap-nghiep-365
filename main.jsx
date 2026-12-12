@@ -448,15 +448,23 @@ function Detail() {
 
       <div className="detailbox">
 
-        <div className="bigphoto">
+        <div className="bigphoto" style={{ position: "relative" }}>
 
           {(r.image_paths || []).length > 0 && (
-  <div style={{
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "10px",
-    margin: "15px 0"
-  }}>
+ <div style={{
+  position: "absolute",
+  bottom: "12px",
+  left: "12px",
+  right: "12px",
+  display: "flex",
+  flexWrap: "nowrap",
+  gap: "10px",
+  overflowX: "auto",
+  padding: "8px",
+  background: "rgba(0,0,0,0.35)",
+  borderRadius: "10px",
+  zIndex: 2
+}}>
     {r.image_paths.map((path, index) => {
       const url = supabase.storage
         .from("room-images")
