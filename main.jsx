@@ -450,7 +450,22 @@ function Detail() {
 
         <div className="bigphoto">
 
-          <Home size={70} />
+          {(r.cover_image_path || r.image_paths?.[0]) ? (
+  <img
+    src={supabase.storage
+      .from("room-images")
+      .getPublicUrl(r.cover_image_path || r.image_paths[0]).data.publicUrl}
+    alt={`Phòng ${r.code}`}
+    style={{
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      borderRadius: "12px"
+    }}
+  />
+) : (
+  <Home size={70} />
+)}
 
           <b>
             {r.code}
