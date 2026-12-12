@@ -383,8 +383,7 @@ function Detail() {
 
   const { code } = useParams();
 
-  const [r, setR] = useState(null);
-  const [err, setErr] = useState("");
+ const [selectedImage, setSelectedImage] = useState("");
 
 
   useEffect(() => {
@@ -470,8 +469,33 @@ function Detail() {
         .from("room-images")
         .getPublicUrl(path).data.publicUrl;
 
-      return (
-        <a
+    return (
+  <button
+    key={path}
+    type="button"
+    onClick={() => setSelectedImage(path)}
+    style={{
+      border: "2px solid",
+      borderColor: selectedImage === path ? "#2563eb" : "transparent",
+      padding: 0,
+      borderRadius: "8px",
+      cursor: "pointer",
+      background: "transparent"
+    }}
+  >
+    <img
+      src={url}
+      alt={`Ảnh phòng ${index + 1}`}
+      style={{
+        width: "120px",
+        height: "90px",
+        objectFit: "cover",
+        borderRadius: "8px",
+        display: "block"
+      }}
+    />
+  </button>
+);
           key={path}
           href={url}
           target="_blank"
@@ -498,7 +522,7 @@ function Detail() {
   <img
     src={supabase.storage
       .from("room-images")
-      .getPublicUrl(r.cover_image_path || r.image_paths[0]).data.publicUrl}
+     .getPublicUrl(selectedImage || r.cover_image_path || r.image_paths[0]).data.publicUrl}
     alt={`Phòng ${r.code}`}
     style={{
       width: "100%",
