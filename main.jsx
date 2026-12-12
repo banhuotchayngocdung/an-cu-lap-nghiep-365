@@ -496,24 +496,7 @@ function Detail() {
     />
   </button>
 );
-          key={path}
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img
-            src={url}
-            alt={`Ảnh phòng ${index + 1}`}
-            style={{
-              width: "120px",
-              height: "90px",
-              objectFit: "cover",
-              borderRadius: "8px",
-              cursor: "pointer"
-            }}
-          />
-        </a>
-      );
+      
     })}
   </div>
 )}
