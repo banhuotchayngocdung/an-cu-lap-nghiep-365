@@ -770,6 +770,86 @@ function AdminLogin() {
    QUẢN LÝ PHÒNG
 ========================= */
 
+
+function RoomMediaManager({ room, onChanged }) {
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [videoUrl, setVideoUrl] = useState(room.video_url || "");
+  const [photos, setPhotos] = useState(room.image_paths || []);
+
+  const publicUrl = (path) => supabase.storage.from("room-images").getPublicUrl(path).data.publicUrl;
+
+  const uploadPhotos = async (event) => {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    setBusy(true); setNotice("");
+    try {
+      const uploaded = [];
+      for (const file of files) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = `rooms/${room.id}/${Date.now()}-${safeName}`;
+        const { error } = await supabase.storage.from("room-images").upload(path, file, { upsert: false });
+        if (error) throw error;
+        uploaded.push(path);
+      }
+      const next = [...photos, ...uploaded];
+      const cover = room.cover_image_path || next[0] || null;
+      const { error } = await supabase.from("rooms").update({ image_paths: next, cover_image_path: cover }).eq("id", room.id);
+      if (error) throw error;
+      setPhotos(next); setNotice("Đã tải ảnh lên thành công."); onChanged?.();
+    } catch (e) { setNotice("Lỗi tải ảnh: " + e.message); }
+    finally { setBusy(false); event.target.value = ""; }
+  };
+
+  const chooseCover = async (path) => {
+    const { error } = await supabase.from("rooms").update({ cover_image_path: path }).eq("id", room.id);
+    setNotice(error ? "Lỗi: " + error.message : "Đã đổi ảnh đại diện.");
+    if (!error) onChanged?.();
+  };
+
+  const removePhoto = async (path) => {
+    if (!window.confirm("Bạn muốn xóa ảnh này?")) return;
+    setBusy(true);
+    try {
+      const next = photos.filter(x => x !== path);
+      const { error: storageError } = await supabase.storage.from("room-images").remove([path]);
+      if (storageError) throw storageError;
+      const cover = room.cover_image_path === path ? (next[0] || null) : room.cover_image_path;
+      const { error } = await supabase.from("rooms").update({ image_paths: next, cover_image_path: cover }).eq("id", room.id);
+      if (error) throw error;
+      setPhotos(next); setNotice("Đã xóa ảnh."); onChanged?.();
+    } catch (e) { setNotice("Lỗi xóa ảnh: " + e.message); }
+    finally { setBusy(false); }
+  };
+
+  const saveVideo = async () => {
+    setBusy(true);
+    const { error } = await supabase.from("rooms").update({ video_url: videoUrl || null }).eq("id", room.id);
+    setNotice(error ? "Lỗi lưu video: " + error.message : "Đã lưu liên kết video.");
+    setBusy(false); if (!error) onChanged?.();
+  };
+
+  return <section style={{ margin: "12px 0 20px", padding: 14, border: "1px solid #d8e2dc", borderRadius: 10, background: "#f8fbf9" }}>
+    <h3 style={{ margin: "0 0 10px" }}>Hình ảnh & video – {room.code}</h3>
+    <label style={{ display: "inline-block", padding: "9px 12px", background: "#166534", color: "white", borderRadius: 8, cursor: "pointer" }}>
+      {busy ? "Đang xử lý..." : "+ Tải hình ảnh lên"}
+      <input type="file" accept="image/*" multiple disabled={busy} onChange={uploadPhotos} style={{ display: "none" }} />
+    </label>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
+      {photos.map(path => <div key={path} style={{ width: 130 }}>
+        <img src={publicUrl(path)} alt="Ảnh phòng" style={{ width: 130, height: 90, objectFit: "cover", borderRadius: 8 }} />
+        <button type="button" onClick={() => chooseCover(path)} style={{ display: "block", marginTop: 5, width: "100%" }}>Đặt ảnh đại diện</button>
+        <button type="button" onClick={() => removePhoto(path)} style={{ display: "block", marginTop: 4, width: "100%", color: "#b91c1c" }}>Xóa ảnh</button>
+      </div>)}
+    </div>
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
+      <input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="Dán liên kết video YouTube" style={{ flex: "1 1 260px", padding: 9 }} />
+      <button type="button" onClick={saveVideo} disabled={busy}>Lưu liên kết video</button>
+    </div>
+    {notice && <p style={{ marginBottom: 0 }}>{notice}</p>}
+  </section>;
+}
+
 function AdminManager({ user }) {
 
   const [rooms, setRooms] = useState([]);
@@ -1108,9 +1188,9 @@ function AdminManager({ user }) {
 
             rooms.map((r) => (
 
+              <div key={r.id}>
               <div
                 className="tr"
-                key={r.id}
               >
 
                 <div>
@@ -1158,6 +1238,8 @@ function AdminManager({ user }) {
 
                 </div>
 
+              </div>
+              <RoomMediaManager room={r} onChanged={load} />
               </div>
 
             ))
