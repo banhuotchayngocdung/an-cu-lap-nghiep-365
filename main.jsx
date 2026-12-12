@@ -450,6 +450,42 @@ function Detail() {
 
         <div className="bigphoto">
 
+          {(r.image_paths || []).length > 0 && (
+  <div style={{
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "10px",
+    margin: "15px 0"
+  }}>
+    {r.image_paths.map((path, index) => {
+      const url = supabase.storage
+        .from("room-images")
+        .getPublicUrl(path).data.publicUrl;
+
+      return (
+        <a
+          key={path}
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            src={url}
+            alt={`Ảnh phòng ${index + 1}`}
+            style={{
+              width: "120px",
+              height: "90px",
+              objectFit: "cover",
+              borderRadius: "8px",
+              cursor: "pointer"
+            }}
+          />
+        </a>
+      );
+    })}
+  </div>
+)}
+
           {(r.cover_image_path || r.image_paths?.[0]) ? (
   <img
     src={supabase.storage
