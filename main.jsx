@@ -30,25 +30,25 @@ import "./styles.css";
 
 
 /* =========================
-   NHÃN TR?NG THÁI
+   NHÃN TRẠNG THÁI
 ========================= */
 
 const labels = {
-  trong: "Ðang tr?ng",
-  sap_trong: "S?p tr?ng",
-  da_thue: "Ðã thuê",
-  ngung: "Ng?ng cho thuê"
+  trong: "Đang trống",
+  sap_trong: "Sắp trống",
+  da_thue: "Đã thuê",
+  ngung: "Ngừng cho thuê"
 };
 
 
 /* =========================
-   Ð?NH D?NG TI?N
+   ĐỊNH DẠNG TIỀN
 ========================= */
 
 const money = (v) =>
   v == null
-    ? "Liên h?"
-    : new Intl.NumberFormat("vi-VN").format(v) + " d/tháng";
+    ? "Liên hệ"
+    : new Intl.NumberFormat("vi-VN").format(v) + " đ/tháng";
 
 
 /* =========================
@@ -69,17 +69,17 @@ function App() {
             </span>
 
             <span>
-              <b>An Cu L?p Nghi?p 365</b>
+              <b>An Cư Lập Nghiệp 365</b>
 
               <small>
-                Phòng tr? • Nhà ? • An cu
+                Phòng trọ • Nhà ở • An cư
               </small>
             </span>
 
           </Link>
 
           <Link to="/admin" className="admin">
-            Qu?n lý
+            Quản lý
           </Link>
 
         </div>
@@ -107,7 +107,7 @@ function App() {
 
 
       <footer>
-        © {new Date().getFullYear()} An Cu L?p Nghi?p 365
+        © {new Date().getFullYear()} An Cư Lập Nghiệp 365
       </footer>
 
     </BrowserRouter>
@@ -173,18 +173,18 @@ function Rooms() {
         <div className="wrap">
 
           <div className="eyebrow">
-            AN CU • L?P NGHI?P • 365
+            AN CƯ • LẬP NGHIỆP • 365
           </div>
 
           <h1>
-            Tìm m?t noi ?
+            Tìm một nơi ở
             <br />
-            <em>d? an cu, d? l?p nghi?p.</em>
+            <em>để an cư, để lập nghiệp.</em>
           </h1>
 
           <p>
-            Thông tin phòng du?c qu?n lý t?p trung
-            và c?p nh?t theo t?ng can.
+            Thông tin phòng được quản lý tập trung
+            và cập nhật theo từng căn.
           </p>
 
 
@@ -195,7 +195,7 @@ function Rooms() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Tìm mã phòng, khu v?c, d?a ch?..."
+              placeholder="Tìm mã phòng, khu vực, địa chỉ..."
             />
 
           </div>
@@ -215,7 +215,7 @@ function Rooms() {
 
           <button onClick={load}>
             <RefreshCw size={17} />
-            T?i l?i
+            Tải lại
           </button>
 
         </div>
@@ -223,7 +223,7 @@ function Rooms() {
 
         {loading && (
           <div className="state">
-            Ðang t?i danh sách phòng…
+            Đang tải danh sách phòng…
           </div>
         )}
 
@@ -237,7 +237,7 @@ function Rooms() {
             <br />
 
             <small>
-              Ki?m tra quy?n SELECT c?a b?ng rooms.
+              Kiểm tra quyền SELECT của bảng rooms.
             </small>
 
           </div>
@@ -248,7 +248,7 @@ function Rooms() {
         {!loading && !err && list.length === 0 && (
 
           <div className="state">
-            Chua có phòng phù h?p.
+            Chưa có phòng phù hợp.
           </div>
 
         )}
@@ -332,7 +332,7 @@ function Card({ r }) {
 
 
         <h3>
-          {r.loai_hinh || "Phòng tr?"}
+          {r.loai_hinh || "Phòng trọ"}
         </h3>
 
 
@@ -342,7 +342,7 @@ function Card({ r }) {
 
           {r.dia_chi ||
             r.khu_vuc ||
-            "Chua c?p nh?t d?a ch?"}
+            "Chưa cập nhật địa chỉ"}
 
         </div>
 
@@ -357,7 +357,7 @@ function Card({ r }) {
 
           {r.tang && (
             <span>
-              T?ng {r.tang}
+              Tầng {r.tang}
             </span>
           )}
 
@@ -376,7 +376,7 @@ function Card({ r }) {
 
 
 /* =========================
-   CHI TI?T PHÒNG
+   CHI TIẾT PHÒNG
 ========================= */
 
 function Detail() {
@@ -426,7 +426,7 @@ function Detail() {
 
     return (
       <div className="wrap state">
-        Ðang t?i…
+        Đang tải…
       </div>
     );
 
@@ -486,7 +486,7 @@ function Detail() {
   >
     <img
       src={url}
-      alt={`?nh phòng ${index + 1}`}
+      alt={`Ảnh phòng ${index + 1}`}
       style={{
         width: "120px",
         height: "90px",
@@ -536,7 +536,7 @@ function Detail() {
 
 
           <h1>
-            {r.loai_hinh || "Phòng tr?"}
+            {r.loai_hinh || "Phòng trọ"}
           </h1>
 
 
@@ -559,7 +559,7 @@ function Detail() {
             {r.dien_tich && (
 
               <div>
-                <small>Di?n tích</small>
+                <small>Diện tích</small>
                 <b>{r.dien_tich} m²</b>
               </div>
 
@@ -569,7 +569,7 @@ function Detail() {
             {r.tang && (
 
               <div>
-                <small>T?ng</small>
+                <small>Tầng</small>
                 <b>{r.tang}</b>
               </div>
 
@@ -579,7 +579,7 @@ function Detail() {
             {r.tien_coc && (
 
               <div>
-                <small>Ti?n c?c</small>
+                <small>Tiền cọc</small>
 
                 <b>
                   {new Intl.NumberFormat("vi-VN")
@@ -606,7 +606,7 @@ function Detail() {
           {r.noi_that && (
 
             <p>
-              <b>N?i th?t:</b>{" "}
+              <b>Nội thất:</b>{" "}
               {r.noi_that}
             </p>
 
@@ -621,7 +621,7 @@ function Detail() {
                 href={"tel:" + r.so_dien_thoai}
               >
                 <Phone size={18} />
-                G?i ngay
+                Gọi ngay
               </a>
 
             )}
@@ -714,7 +714,7 @@ function Admin() {
     return (
       <main className="wrap adminpage">
         <div className="state">
-          Ðang ki?m tra dang nh?p…
+          Đang kiểm tra đăng nhập…
         </div>
       </main>
     );
@@ -736,7 +736,7 @@ function Admin() {
 
 
 /* =========================
-   ÐANG NH?P
+   ĐĂNG NHẬP
 ========================= */
 
 function AdminLogin() {
@@ -768,7 +768,7 @@ function AdminLogin() {
     if (error) {
 
       setError(
-        "Email ho?c m?t kh?u không dúng."
+        "Email hoặc mật khẩu không đúng."
       );
 
     }
@@ -784,12 +784,12 @@ function AdminLogin() {
     <main className="wrap adminpage">
 
       <h1>
-        Ðang nh?p qu?n lý
+        Đăng nhập quản lý
       </h1>
 
       <p>
-        Ch? tài kho?n qu?n tr? m?i có th?
-        c?p nh?t thông tin phòng.
+        Chỉ tài khoản quản trị mới có thể
+        cập nhật thông tin phòng.
       </p>
 
 
@@ -800,7 +800,7 @@ function AdminLogin() {
 
         <input
           type="email"
-          placeholder="Email qu?n tr?"
+          placeholder="Email quản trị"
           value={email}
           onChange={(e) =>
             setEmail(e.target.value)
@@ -811,7 +811,7 @@ function AdminLogin() {
 
         <input
           type="password"
-          placeholder="M?t kh?u"
+          placeholder="Mật khẩu"
           value={password}
           onChange={(e) =>
             setPassword(e.target.value)
@@ -835,8 +835,8 @@ function AdminLogin() {
         >
 
           {loading
-            ? "Ðang dang nh?p…"
-            : "Ðang nh?p"}
+            ? "Đang đăng nhập…"
+            : "Đăng nhập"}
 
         </button>
 
@@ -848,7 +848,7 @@ function AdminLogin() {
 
 
 /* =========================
-   QU?N LÝ PHÒNG
+   QUẢN LÝ PHÒNG
 ========================= */
 
 
@@ -877,19 +877,19 @@ function RoomMediaManager({ room, onChanged }) {
       const cover = room.cover_image_path || next[0] || null;
       const { error } = await supabase.from("rooms").update({ image_paths: next, cover_image_path: cover }).eq("id", room.id);
       if (error) throw error;
-      setPhotos(next); setNotice("Ðã t?i ?nh lên thành công."); onChanged?.();
-    } catch (e) { setNotice("L?i t?i ?nh: " + e.message); }
+      setPhotos(next); setNotice("Đã tải ảnh lên thành công."); onChanged?.();
+    } catch (e) { setNotice("Lỗi tải ảnh: " + e.message); }
     finally { setBusy(false); event.target.value = ""; }
   };
 
   const chooseCover = async (path) => {
     const { error } = await supabase.from("rooms").update({ cover_image_path: path }).eq("id", room.id);
-    setNotice(error ? "L?i: " + error.message : "Ðã d?i ?nh d?i di?n.");
+    setNotice(error ? "Lỗi: " + error.message : "Đã đổi ảnh đại diện.");
     if (!error) onChanged?.();
   };
 
   const removePhoto = async (path) => {
-    if (!window.confirm("B?n mu?n xóa ?nh này?")) return;
+    if (!window.confirm("Bạn muốn xóa ảnh này?")) return;
     setBusy(true);
     try {
       const next = photos.filter(x => x !== path);
@@ -898,34 +898,34 @@ function RoomMediaManager({ room, onChanged }) {
       const cover = room.cover_image_path === path ? (next[0] || null) : room.cover_image_path;
       const { error } = await supabase.from("rooms").update({ image_paths: next, cover_image_path: cover }).eq("id", room.id);
       if (error) throw error;
-      setPhotos(next); setNotice("Ðã xóa ?nh."); onChanged?.();
-    } catch (e) { setNotice("L?i xóa ?nh: " + e.message); }
+      setPhotos(next); setNotice("Đã xóa ảnh."); onChanged?.();
+    } catch (e) { setNotice("Lỗi xóa ảnh: " + e.message); }
     finally { setBusy(false); }
   };
 
   const saveVideo = async () => {
     setBusy(true);
     const { error } = await supabase.from("rooms").update({ video_url: videoUrl || null }).eq("id", room.id);
-    setNotice(error ? "L?i luu video: " + error.message : "Ðã luu liên k?t video.");
+    setNotice(error ? "Lỗi lưu video: " + error.message : "Đã lưu liên kết video.");
     setBusy(false); if (!error) onChanged?.();
   };
 
   return <section style={{ margin: "12px 0 20px", padding: 14, border: "1px solid #d8e2dc", borderRadius: 10, background: "#f8fbf9" }}>
-    <h3 style={{ margin: "0 0 10px" }}>Hình ?nh & video – {room.code}</h3>
+    <h3 style={{ margin: "0 0 10px" }}>Hình ảnh & video – {room.code}</h3>
     <label style={{ display: "inline-block", padding: "9px 12px", background: "#166534", color: "white", borderRadius: 8, cursor: "pointer" }}>
-      {busy ? "Ðang x? lý..." : "+ T?i hình ?nh lên"}
+      {busy ? "Đang xử lý..." : "+ Tải hình ảnh lên"}
       <input type="file" accept="image/*" multiple disabled={busy} onChange={uploadPhotos} style={{ display: "none" }} />
     </label>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
       {photos.map(path => <div key={path} style={{ width: 130 }}>
-        <img src={publicUrl(path)} alt="?nh phòng" style={{ width: 130, height: 90, objectFit: "cover", borderRadius: 8 }} />
-        <button type="button" onClick={() => chooseCover(path)} style={{ display: "block", marginTop: 5, width: "100%" }}>Ð?t ?nh d?i di?n</button>
-        <button type="button" onClick={() => removePhoto(path)} style={{ display: "block", marginTop: 4, width: "100%", color: "#b91c1c" }}>Xóa ?nh</button>
+        <img src={publicUrl(path)} alt="Ảnh phòng" style={{ width: 130, height: 90, objectFit: "cover", borderRadius: 8 }} />
+        <button type="button" onClick={() => chooseCover(path)} style={{ display: "block", marginTop: 5, width: "100%" }}>Đặt ảnh đại diện</button>
+        <button type="button" onClick={() => removePhoto(path)} style={{ display: "block", marginTop: 4, width: "100%", color: "#b91c1c" }}>Xóa ảnh</button>
       </div>)}
     </div>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
-      <input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="Dán liên k?t video YouTube" style={{ flex: "1 1 260px", padding: 9 }} />
-      <button type="button" onClick={saveVideo} disabled={busy}>Luu liên k?t video</button>
+      <input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="Dán liên kết video YouTube" style={{ flex: "1 1 260px", padding: 9 }} />
+      <button type="button" onClick={saveVideo} disabled={busy}>Lưu liên kết video</button>
     </div>
     {notice && <p style={{ marginBottom: 0 }}>{notice}</p>}
   </section>;
@@ -948,7 +948,7 @@ function AdminManager({ user }) {
 
 
   /* =========================
-     T?I PHÒNG
+     TẢI PHÒNG
   ========================= */
 
   const load = async () => {
@@ -984,11 +984,11 @@ function AdminManager({ user }) {
 
 
   /* =========================
-     B?M S?A
+     BẤM SỬA
   ========================= */
 
   const emptyRoom = () => ({
-    code: "", khu_vuc: "", dia_chi: "", loai_hinh: "Phòng tr?",
+    code: "", khu_vuc: "", dia_chi: "", loai_hinh: "Phòng trọ",
     gia_thue: "", tien_coc: "", dien_tich: "", tang: "",
     mo_ta: "", noi_that: "", so_dien_thoai: "", so_zalo: "",
     trang_thai: "trong"
@@ -1009,21 +1009,21 @@ function AdminManager({ user }) {
   };
 
   const deleteRoom = async (room) => {
-    if (!window.confirm(`B?n ch?c ch?n mu?n xóa phòng ${room.code}? Thao tác này không th? hoàn tác.`)) return;
+    if (!window.confirm(`Bạn chắc chắn muốn xóa phòng ${room.code}? Thao tác này không thể hoàn tác.`)) return;
     setError("");
     setMsg("");
     const { error } = await supabase.from("rooms").delete().eq("id", room.id);
     if (error) {
-      setError("Không xóa du?c phòng: " + error.message);
+      setError("Không xóa được phòng: " + error.message);
       return;
     }
-    setMsg("Ðã xóa phòng " + room.code);
+    setMsg("Đã xóa phòng " + room.code);
     await load();
   };
 
 
   /* =========================
-     THAY Ð?I FIELD
+     THAY ĐỔI FIELD
   ========================= */
 
   const changeField = (field, value) => {
@@ -1122,20 +1122,20 @@ function AdminManager({ user }) {
       console.error(error);
 
       setError(
-        "Không luu du?c: " + error.message
+        "Không lưu được: " + error.message
       );
 
       return;
     }
 
 
-    console.log("Ðã luu:", data);
+    console.log("Đã luu:", data);
 
 
     setMsg(
       creating
-        ? "? Ðã thêm phòng " + editing.code
-        : "? Ðã luu thông tin phòng " + editing.code
+        ? "Đã thêm phòng " + editing.code
+        : "Đã lưu thông tin phòng " + editing.code
     );
 
     setEditing(null);
@@ -1148,7 +1148,7 @@ function AdminManager({ user }) {
 
 
   /* =========================
-     ÐANG XU?T
+     ĐANG XUẤT
   ========================= */
 
   const logout = async () => {
@@ -1159,7 +1159,7 @@ function AdminManager({ user }) {
 
 
   /* =========================
-     GIAO DI?N
+     GIAO DIỆN
   ========================= */
 
   return (
@@ -1179,11 +1179,11 @@ function AdminManager({ user }) {
         <div>
 
           <h1>
-            Qu?n lý phòng
+            Quản lý phòng
           </h1>
 
           <p>
-            Ðang dang nh?p:{" "}
+            Đang đăng nhập:{" "}
             <b>
               {user.email}
             </b>
@@ -1204,7 +1204,7 @@ function AdminManager({ user }) {
 
           <LogOut size={17} />
 
-          Ðang xu?t
+          Đang xuất
 
         </button>
 
@@ -1241,7 +1241,7 @@ function AdminManager({ user }) {
       {loading && (
 
         <div className="state">
-          Ðang t?i danh sách phòng…
+          Đang tải danh sách phòng…
         </div>
 
       )}
@@ -1250,10 +1250,10 @@ function AdminManager({ user }) {
       {!loading && !editing && (
         <>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap", marginBottom: "16px" }}>
-          <b>T?ng s? phòng: {rooms.length}</b>
+          <b>Tổng số phòng: {rooms.length}</b>
           <button type="button" onClick={addRoom}
             style={{ display: "flex", alignItems: "center", gap: "7px", background: "#166534", color: "#fff", padding: "11px 15px", border: 0, borderRadius: "10px", fontWeight: "bold" }}>
-            <Plus size={18} /> Thêm phòng m?i
+            <Plus size={18} /> Thêm phòng mới
           </button>
         </div>
 
@@ -1262,7 +1262,7 @@ function AdminManager({ user }) {
           {rooms.length === 0 ? (
 
             <div className="state">
-              Chua có phòng.
+              Chưa có phòng.
             </div>
 
           ) : (
@@ -1283,7 +1283,7 @@ function AdminManager({ user }) {
                   <small>
                     {r.dia_chi ||
                       r.khu_vuc ||
-                      "Chua có d?a ch?"}
+                      "Chưa có địa chỉ"}
                   </small>
 
                 </div>
@@ -1310,7 +1310,7 @@ function AdminManager({ user }) {
 
                   <button type="button" onClick={() => editRoom(r)}
                     style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                    <Pencil size={15} /> S?a
+                    <Pencil size={15} /> Sửa
                   </button>
                   <button type="button" onClick={() => deleteRoom(r)}
                     style={{ display: "flex", alignItems: "center", gap: "5px", color: "#b91c1c" }}>
@@ -1333,7 +1333,7 @@ function AdminManager({ user }) {
 
 
       {/* =========================
-          FORM S?A
+          FORM SỬA
       ========================= */}
 
       {editing && (
@@ -1349,7 +1349,7 @@ function AdminManager({ user }) {
         >
 
           <h2>
-            {creating ? "Thêm phòng m?i" : `S?a phòng ${editing.code}`}
+            {creating ? "Thêm phòng mới" : `Sửa phòng ${editing.code}`}
           </h2>
 
 
@@ -1370,7 +1370,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Khu v?c
+            Khu vực
 
             <input
               value={editing.khu_vuc || ""}
@@ -1386,7 +1386,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Ð?a ch?
+            Địa chỉ
 
             <input
               value={editing.dia_chi || ""}
@@ -1402,7 +1402,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Lo?i hình
+            Loại hình
 
             <input
               value={editing.loai_hinh || ""}
@@ -1435,7 +1435,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Ti?n c?c
+            Tiền cọc
 
             <input
               type="number"
@@ -1452,7 +1452,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Di?n tích (m²)
+            Diện tích (m²)
 
             <input
               type="number"
@@ -1469,7 +1469,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            T?ng
+            Tầng
 
             <input
               type="number"
@@ -1486,7 +1486,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            N?i th?t
+            Nội thất
 
             <textarea
               value={editing.noi_that || ""}
@@ -1502,7 +1502,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Mô t?
+            Mô tả
 
             <textarea
               value={editing.mo_ta || ""}
@@ -1518,7 +1518,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            S? di?n tho?i
+            Số điện thoại
 
             <input
               value={
@@ -1536,7 +1536,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            S? Zalo
+            Số Zalo
 
             <input
               value={editing.so_zalo || ""}
@@ -1552,7 +1552,7 @@ function AdminManager({ user }) {
 
 
           <label>
-            Tr?ng thái
+            Trạng thái
 
             <select
               value={
@@ -1567,19 +1567,19 @@ function AdminManager({ user }) {
             >
 
               <option value="trong">
-                Ðang tr?ng
+                Đang trống
               </option>
 
               <option value="sap_trong">
-                S?p tr?ng
+                Sắp trống
               </option>
 
               <option value="da_thue">
-                Ðã thuê
+                Đã thuê
               </option>
 
               <option value="ngung">
-                Ng?ng cho thuê
+                Ngừng cho thuê
               </option>
 
             </select>
@@ -1613,8 +1613,8 @@ function AdminManager({ user }) {
               <Save size={18} />
 
               {saving
-                ? "Ðang luu..."
-                : "Luu thay d?i"}
+                ? "Đang lưu..."
+                : "Lưu thay đổi"}
 
             </button>
 
@@ -1627,7 +1627,7 @@ function AdminManager({ user }) {
               }}
               disabled={saving}
             >
-              H?y
+              Hủy
             </button>
 
           </div>
