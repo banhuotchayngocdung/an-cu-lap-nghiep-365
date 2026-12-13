@@ -450,80 +450,81 @@ function Detail() {
 
         <div className="bigphoto" style={{ position: "relative" }}>
 
-          {(r.image_paths || []).length > 0 && (
- <div style={{
-  position: "absolute",
-  bottom: "12px",
-  left: "12px",
-  right: "12px",
-  display: "flex",
-  flexWrap: "nowrap",
-  gap: "10px",
-  overflowX: "auto",
-  padding: "8px",
-  background: "rgba(0,0,0,0.35)",
-  borderRadius: "10px",
-  zIndex: 2
-}}>
-    {r.image_paths.map((path, index) => {
-      const url = supabase.storage
-        .from("room-images")
-        .getPublicUrl(path).data.publicUrl;
-
-    return (
-  <button
-    key={path}
-    type="button"
-    onClick={() => setSelectedImage(path)}
-    style={{
-      border: "2px solid",
-      borderColor: selectedImage === path ? "#2563eb" : "transparent",
-      padding: 0,
-      borderRadius: "8px",
-      cursor: "pointer",
-      background: "transparent"
-    }}
-  >
-    <img
-      src={url}
-      alt={`Ảnh phòng ${index + 1}`}
-      style={{
-        width: "120px",
-        height: "90px",
-        objectFit: "cover",
-        borderRadius: "8px",
-        display: "block"
-      }}
-    />
-  </button>
-);
-      
-    })}
-  </div>
-)}
-
           {(r.cover_image_path || r.image_paths?.[0]) ? (
-  <img
-    src={supabase.storage
-      .from("room-images")
-     .getPublicUrl(selectedImage || r.cover_image_path || r.image_paths[0]).data.publicUrl}
-    alt={`Phòng ${r.code}`}
-    style={{
-      width: "100%",
-      height: "100%",
-      objectFit: "cover",
-      borderRadius: "12px"
-    }}
-  />
-) : (
-  <Home size={70} />
-)}
+            <img
+              src={supabase.storage
+                .from("room-images")
+                .getPublicUrl(selectedImage || r.cover_image_path || r.image_paths[0]).data.publicUrl}
+              alt={`Phòng ${r.code}`}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "12px"
+              }}
+            />
+          ) : (
+            <Home size={70} />
+          )}
 
           <b>
             {r.code}
           </b>
 
         </div>
+
+        {(r.image_paths || []).length > 0 && (
+          <div
+            className="room-thumbnails"
+            style={{
+              display: "flex",
+              flexWrap: "nowrap",
+              gap: "10px",
+              overflowX: "auto",
+              padding: "10px 2px",
+              marginTop: "12px",
+              width: "100%",
+              boxSizing: "border-box"
+            }}
+          >
+            {r.image_paths.map((path, index) => {
+              const url = supabase.storage
+                .from("room-images")
+                .getPublicUrl(path).data.publicUrl;
+
+              return (
+                <button
+                  key={path}
+                  type="button"
+                  onClick={() => setSelectedImage(path)}
+                  aria-label={`Xem ảnh phòng ${index + 1}`}
+                  style={{
+                    flex: "0 0 auto",
+                    border: "2px solid",
+                    borderColor: selectedImage === path ? "#2563eb" : "transparent",
+                    padding: 0,
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    background: "transparent",
+                    lineHeight: 0
+                  }}
+                >
+                  <img
+                    src={url}
+                    alt={`Ảnh phòng ${index + 1}`}
+                    style={{
+                      width: "120px",
+                      height: "90px",
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                      display: "block"
+                    }}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
 
 
         <div>
