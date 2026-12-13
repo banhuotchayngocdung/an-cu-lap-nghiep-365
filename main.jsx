@@ -448,6 +448,7 @@ function Detail() {
 
       <div className="detailbox">
 
+        <div className="detail-gallery">
         <div className="bigphoto" style={{ position: "relative" }}>
 
           {(r.cover_image_path || r.image_paths?.[0]) ? (
@@ -525,9 +526,9 @@ function Detail() {
             })}
           </div>
         )}
+        </div>
 
-
-        <div>
+        <div className="detail-info">
 
           <span
             className={"badge " + r.trang_thai}
